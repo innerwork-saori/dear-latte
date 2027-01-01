@@ -1,0 +1,184 @@
+:root{
+  --sheet:#E9BAC8;   /* Latte 的粉紅色床單 */
+  --late:#DE9AA4;    /* 傍晚的牆 */
+  --sky:#A9C9DD;     /* 妹妹家的淺藍色床單 */
+  --dusk:#4A2A40;    /* 天黑 */
+  --paper:#F7F4F1;   /* 拍立得 */
+  --cone:#16875B;    /* 羞羞圈的綠 */
+  --berry:#B42468;   /* 膠帶的洋紅 */
+  --ink:#40202D;
+  --swash:"Berkshire Swash",Georgia,serif;
+  --hand:"Iansui","LXGW WenKai TC","Microsoft JhengHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--sheet)}
+body{margin:0;color:var(--ink);font:400 1.125rem/1.75 var(--hand);overflow-x:hidden}
+main{background:linear-gradient(var(--sheet) 0,var(--sheet) 45%,var(--late) 100%)}
+h1,h2,h3,p,figure,ol,blockquote{margin:0;padding:0}
+img{display:block;width:100%;height:auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cone);outline-offset:4px}
+
+/* 窗影：隨捲動移動，像一天過去 */
+.light{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.light i{position:absolute;inset:-60% -60%;
+  background:linear-gradient(calc(28deg + var(--day,0)*26deg),
+    transparent 0 26%,rgba(110,34,66,.17) 29% 35%,transparent 38.5% 44%,
+    rgba(110,34,66,.17) 47% 53%,transparent 56.5% 62%,rgba(110,34,66,.15) 65% 71%,transparent 75%);
+  transform:translate3d(0,calc(var(--day,0)*-22%),0);animation:morning 2.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes morning{from{opacity:0;translate:-9% 0}}
+
+/* 開頭 */
+.hero{min-height:100svh;max-width:1320px;margin:auto;padding:5vh 5vw;display:grid;grid-template-columns:5fr 7fr;align-items:center;gap:2vw}
+h1{font:400 clamp(6rem,15vw,14rem)/.9 var(--swash);color:var(--cone);margin-left:-.04em}
+.title{position:relative;z-index:2}
+.title p{margin-top:2rem;font-size:1.25rem}
+.pinned{position:relative;height:min(82vh,720px)}
+.pinned .polaroid{position:absolute;margin:0;top:auto}
+.pinned .h1{width:58%;left:0;top:4%;z-index:1}
+.pinned .h2{width:36%;right:0;top:10%}
+.pinned .h3{width:42%;left:25%;bottom:0;z-index:2}
+.pinned figcaption{min-height:2.6rem}
+
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 1.75rem;padding:0 5vw;font:1.35rem var(--swash)}
+nav a{color:var(--ink);text-decoration:none;padding:.5rem .25rem;border-bottom:3px solid transparent}
+nav a:hover{border-color:var(--berry)}
+
+/* 拍立得 */
+.polaroid{position:relative;top:var(--y);transform:rotate(var(--r));background:var(--paper);padding:14px 14px 0;
+  box-shadow:0 1px 2px rgba(64,32,45,.25),0 14px 26px -12px rgba(64,32,45,.5);transition:transform .3s}
+.polaroid:hover,.polaroid:focus-within{transform:rotate(0);z-index:3}
+.polaroid figcaption{padding:.7rem .2rem .9rem;text-align:center;line-height:1.4}
+.open{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.tape{position:absolute;z-index:2;top:-17px;left:50%;width:104px;height:34px;transform:translateX(-50%) rotate(-4deg);
+  clip-path:polygon(0 0,100% 0,98% 17%,100% 33%,98% 50%,100% 67%,98% 83%,100% 100%,0 100%,2% 83%,0 67%,2% 50%,0 33%,2% 17%);opacity:.9}
+.tape.g{background:linear-gradient(90deg,#16875B,#25A273 30%,#1A9163 70%,#16875B)}
+.tape.m{background:linear-gradient(90deg,#CF4388,#DE62A0 35%,#D24C8F 75%,#C83C82);rotate:7deg}
+
+/* 年份 */
+.year,.naps{max-width:1180px;margin:auto;padding:9rem 5vw 0}
+.year header{display:flex;align-items:flex-end;gap:2.5rem;margin-bottom:4.5rem}
+h2{font:400 clamp(4rem,10vw,8rem)/.9 var(--swash);color:var(--berry)}
+.year header p{font-size:1.25rem;padding-bottom:.2rem}
+#y2015 h2{font-size:clamp(3.2rem,8.4vw,7rem)}
+h3{font-weight:400;font-size:1.75rem;line-height:1.4}
+.wall{display:grid;grid-template-columns:repeat(12,1fr);gap:4.5rem 1.25rem;align-items:start;margin-bottom:5rem}
+.wall .polaroid{grid-column:var(--col)}
+
+/* 剪毛 */
+.haircut{display:grid;grid-template-columns:repeat(12,1fr);align-items:center;margin:8rem 0 7rem}
+.flip{grid-column:3/span 4;position:relative;perspective:1400px;transform:rotate(-2deg)}
+.card{position:relative;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.5,0,.2,1);aspect-ratio:3/4.45}
+.flip.cut .card{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;background:var(--paper);padding:14px 14px 0;backface-visibility:hidden;display:flex;flex-direction:column;
+  box-shadow:0 1px 2px rgba(64,32,45,.25),0 14px 26px -12px rgba(64,32,45,.5)}
+.face img{flex:1;min-height:0;object-fit:cover;object-position:50% 40%}
+.face p{text-align:center;padding:.6rem 0 .8rem}
+.back{transform:rotateY(180deg)}
+.haircut-text{grid-column:8/span 5}
+#cut,.controls button{margin-top:1.5rem;background:var(--cone);color:#fff;border:0;border-radius:99px;padding:.7rem 1.6rem;cursor:pointer}
+#cut:hover{background:#0F6B47}
+
+/* 桶子連拍 */
+.strip{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:#2C1720;padding:16px 16px 0;transform:rotate(-1deg);
+  box-shadow:0 18px 30px -14px rgba(64,32,45,.6)}
+.strip span{display:block;color:var(--paper);text-align:center;padding:.7rem 0 .9rem}
+.strip img{aspect-ratio:3/4;object-fit:cover}
+
+/* 當年的旁白 */
+.lead{margin:7rem 0 2rem}
+.words{display:grid;grid-template-columns:3fr 4.6fr 3fr;gap:1.5rem;margin-bottom:7rem}
+.note img{height:min(30vw,340px);object-fit:cover}
+.note figcaption{margin-top:.9rem;font-size:1.35rem;line-height:1.45;color:#8E1850}
+
+/* 睡覺合輯 */
+.naps{padding-top:10rem}
+.naps h2{font:400 clamp(2rem,4.6vw,3.6rem)/1.35 var(--hand);color:var(--ink);margin-bottom:3rem}
+.mosaic{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:4.6vw;gap:14px}
+@media(min-width:1180px){.mosaic{grid-auto-rows:54px}}
+.mosaic .open,.mosaic img{height:100%}
+.mosaic img{object-fit:cover;border-radius:26px}
+.mosaic .open{border-radius:26px}
+.a{grid-area:2/1/span 4/span 4}.b{grid-area:1/5/span 4/span 5}.c{grid-area:2/10/span 5/span 3}
+.d{grid-area:6/1/span 5/span 3}.e{grid-area:5/5/span 4/span 5}.f{grid-area:7/10/span 4/span 3}
+.g{grid-area:9/4/span 4/span 3}.h{grid-area:9/7/span 4/span 3}
+.e{margin-left:0}
+
+/* 後來 */
+.later{max-width:1180px;margin:auto;padding:9rem 5vw 2rem;font-size:1.5rem;line-height:1.9}
+.later h2{font:400 clamp(2rem,4.6vw,3.6rem)/1.35 var(--hand);color:var(--ink);margin-bottom:2rem}
+.later p+p{margin-top:1.5rem}
+
+/* 後半生：妹妹家的淺藍色床單 */
+.second{margin-top:6rem;background:linear-gradient(transparent,var(--sky) 34rem)}
+.second h2{color:#8E1850}
+.second .later h2{color:var(--ink)}
+.strip.three{grid-template-columns:repeat(3,1fr);margin-bottom:6rem}
+.gone{text-align:center;font-size:1.5rem;padding:5rem 5vw 0}
+
+/* 等門 */
+.door,.bye{position:relative;z-index:6}
+.door{padding:26rem 5vw 7rem;color:var(--paper);display:grid;grid-template-columns:minmax(0,420px) minmax(0,540px);justify-content:center;align-items:center;gap:5vw;
+  background:linear-gradient(transparent,var(--dusk) 24rem)}
+.door img{border-radius:4px}
+blockquote{font-size:clamp(1.7rem,3.4vw,2.7rem);line-height:1.6}
+.door-text p{margin-top:1.25rem;color:#E9BAC8}
+.door .eleven{font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.6;color:var(--paper);margin:0}
+.door .again{margin-top:5rem}.again + .door-text{margin-top:5rem}
+.bye{margin-top:-1px;background:var(--dusk);color:var(--paper);text-align:center;padding:6rem 5vw 9rem}
+.bye figure{width:min(340px,80vw);margin:0 auto 3rem;background:var(--paper);padding:14px 14px 48px;transform:rotate(1.5deg)}
+.thanks{font-size:1.5rem}
+.sign{font:5rem/1.2 var(--swash);color:var(--sheet);margin-top:.75rem}
+.door :focus-visible,.bye :focus-visible,dialog :focus-visible{outline-color:var(--sheet)}
+
+/* 放大 */
+dialog{border:0;padding:0;background:none;color:var(--paper);width:100vw;max-width:none;height:100dvh;max-height:none}
+dialog[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1rem}
+dialog::backdrop{background:rgba(44,20,34,.94)}
+dialog img{width:auto;max-width:100%;min-height:0;max-height:76dvh;background:var(--paper);padding:10px}
+dialog p{display:flex;flex-wrap:wrap;gap:0 1.25rem;justify-content:center;text-align:center}
+dialog .date{color:var(--sheet)}
+.controls{display:flex;gap:.6rem}
+.controls button{margin:0;background:none;border:1px solid var(--sheet);padding:.45rem 1.2rem}
+.controls button:hover{background:rgba(233,186,200,.18)}
+
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;padding-top:3.5rem;min-height:0;gap:3rem}
+  h1{font-size:34vw}
+  .title p{margin-top:1.2rem;font-size:1.125rem}
+  .pinned{height:112vw}
+  .pinned .h1{width:74%}.pinned .h2{width:42%;top:30%}.pinned .h3{width:52%;left:3%}
+  nav{margin-top:3rem;gap:0 1.25rem}
+  .year{padding-top:6.5rem}
+  .year header{display:block;margin-bottom:3rem}
+  .year header p{margin-top:1rem}
+  .wall{grid-template-columns:1fr 1fr;gap:2.75rem 1rem}
+  .wall .polaroid{grid-column:auto;top:0;padding:9px 9px 0}
+  .wall{grid-auto-flow:dense}
+  .wall .wide,.wall .solo{grid-column:1/-1}
+  .wall .solo{width:64%;justify-self:center}
+  .wall .polaroid figcaption{font-size:1rem;padding:.5rem 0 .6rem}
+  .tape{width:76px;height:26px;top:-13px}
+  .haircut{display:block;margin:5rem 0}
+  .flip{width:74%;margin:0 auto 2.5rem}
+  .haircut-text{text-align:center}
+  .strip{grid-template-columns:1fr 1fr}
+  .words{grid-template-columns:1fr;gap:2.25rem}
+  .note img{height:auto;max-height:110vw}
+  .mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:21vw;grid-auto-flow:dense;gap:10px}
+  .mosaic div{grid-area:auto/auto/span 2/auto}
+  .mosaic .a,.mosaic .e{grid-column:1/-1;grid-row:span 3}
+  .mosaic img,.mosaic .open{border-radius:20px}
+  .later{padding-top:6.5rem;font-size:1.25rem}
+  .strip.three{grid-template-columns:1fr}
+  .strip.three{width:78%;margin-inline:auto}
+  .gone{font-size:1.25rem}
+  .door .again{margin-top:3rem}.again + .door-text{margin-top:0}
+  .door{grid-template-columns:1fr;padding-top:22rem;gap:2.5rem}
+  .door figure{max-width:320px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .light i{animation:none;transform:none}
+  .card,.polaroid{transition:none}
+}
